@@ -1,46 +1,43 @@
 
 const CACHE_NAME = 'hikarCache';
-const urlsToCache = [
-    'index.html',
-//    'dist/app/bundle.js',
-//    'dist/worker/bundle.js',
-    'css/webapp.css'
-];
+
+// TODO cache bundles and static files when app complete
+const urlsToCache = [];
 
 const cachableOnResponse = [
     '.png',
     '.json'
 ];
 
-self.addEventListener('install', ev=> {
-
-    //console.log('Installed the service worker...');
+self.addEventListener('install', ev => {
+    console.log("Installed the service worker");
     ev.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache=> {
-                //console.log(`Opened cache ${cache}`);
+            .then(cache => {
                 return cache.addAll(urlsToCache);
             })
     );
 });
 
-self.addEventListener('activate', ev=> {
-    //console.log('Claiming control...');
+
+self.addEventListener('activate', ev => {
+    console.log('Claiming control...');
     return self.clients.claim();
 });
 
-self.addEventListener('fetch', ev=> {
-    let inCache = false; 
+
+self.addEventListener('fetch', ev => {
+    let inCache = false;
     //console.log(`Service worker intercepted: ${ev.request.url}`);
     const url = new URL(ev.request.url);
     ev.respondWith(
         caches.match(ev.request)
-            .then(resp=> {
-                if(resp) {
+            .then(resp => {
+                if (resp) {
                     //console.log(`This is in the service worker cache: ${url.pathname}`);
                     return resp;
                 }
-    
+
                 //console.log(`This is NOT in the service worker cache: ${url.pathname}`);
                 return fetch(ev.request)
                     .then(resp2 => {
@@ -48,7 +45,7 @@ self.addEventListener('fetch', ev=> {
                         if (cachableOnResponse.filter(cachableUrl => url.pathname.indexOf(cachableUrl) != -1).length > 0) {
                             //console.log('*** Caching this ***');
                             return caches.open(CACHE_NAME)
-                                .then(cache=> {
+                                .then(cache => {
                                     cache.put(ev.request, resp2.clone());
                                     return resp2;
                                 });

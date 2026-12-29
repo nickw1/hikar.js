@@ -1,4 +1,7 @@
 import pg from 'pg';
+import { loadEnvFile } from 'node:process';
+
+loadEnvFile();
 
 const db = new pg.Pool({
     host: process.env.DB_HOST,
@@ -7,4 +10,3 @@ const db = new pg.Pool({
 });
 
 export default db;
-

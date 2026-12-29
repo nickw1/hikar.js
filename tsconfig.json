@@ -1,0 +1,14 @@
+{ 
+    "compilerOptions": {
+        "strict" : true,
+        "noEmit" : true,
+        "skipLibCheck": true,
+        "target" : "esnext",
+        "esModuleInterop": true,
+        "module": "preserve",
+        "moduleResolution": "bundler",
+      
+    }, 
+    "files" : [ "server.ts", "src/main.ts"],
+    "include": [ "types/*.d.ts" ],   
+}
